@@ -9,24 +9,29 @@ app.use(express.json());
 
 // Get all users
 app.get('/api/users', async (req, res) => {
-    try {
+    try
+    {
         const result = await pool.query(
             'SELECT id, name FROM users ORDER BY name'
         );
 
         res.json(result.rows);
-    } catch (error) {
+    }
+    catch (error)
+    {
         console.error('ASSIGNMENT ERROR:', error.message);
         res.status(500).json({ error: 'Failed to fetch users' });
     }
 });
 
 // Assign or unassign a task
-app.put('/api/tasks/:id/assignment', async (req, res) => {
+app.put('/api/tasks/:id/assignment', async (req, res) =>
+{
     const { id } = req.params;
     const { assigned_user_id } = req.body;
 
-    try {
+    try
+    {
         const result = await pool.query(
             `UPDATE tasks
              SET assigned_user_id = $1,
@@ -36,12 +41,15 @@ app.put('/api/tasks/:id/assignment', async (req, res) => {
             [assigned_user_id ?? null, id]
         );
 
-        if (result.rows.length === 0) {
+        if (result.rows.length === 0)
+        {
             return res.status(404).json({ error: 'Task not found' });
         }
 
         res.json(result.rows[0]);
-    } catch (error) {
+    }
+    catch (error)
+    {
         console.error(error);
         res.status(500).json({ error: 'Failed to update assignment' });
     }
@@ -51,7 +59,8 @@ app.put('/api/tasks/:id/assignment', async (req, res) => {
 app.put('/api/tasks/:id', async (req, res) => {
   const { id } = req.params;
 
-  const {
+  const
+  {
     title,
     description,
     due_date,
@@ -60,7 +69,8 @@ app.put('/api/tasks/:id', async (req, res) => {
     assigned_user_id
   } = req.body;
 
-  try {
+  try
+  {
     const result = await pool.query(
       `UPDATE tasks
        SET
@@ -89,12 +99,15 @@ app.put('/api/tasks/:id', async (req, res) => {
       ]
     );
 
-    if (result.rows.length === 0) {
+    if (result.rows.length === 0)
+    {
       return res.status(404).json({ error: 'Task not found' });
     }
 
     res.json(result.rows[0]);
-  } catch (error) {
+  }
+  catch (error)
+  {
     console.error('Update task error:', error);
     res.status(500).json({ error: 'Failed to update task' });
   }
@@ -102,8 +115,10 @@ app.put('/api/tasks/:id', async (req, res) => {
 
 
 // Get all tasks
-app.get('/api/tasks', async (req, res) => {
-    try {
+app.get('/api/tasks', async (req, res) =>
+{
+    try
+    {
         const result = await pool.query(`
             SELECT
                 tasks.*,
@@ -118,7 +133,9 @@ app.get('/api/tasks', async (req, res) => {
         `);
 
         res.json(result.rows);
-    } catch (error) {
+    }
+    catch (error)
+    {
         console.error(error);
         res.status(500).json({ error: 'Failed to fetch tasks' });
     }

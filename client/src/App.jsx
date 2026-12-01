@@ -5,7 +5,8 @@ import {
   getUsers,
   assignTask,
   unassignTask
-} from './client';
+} 
+from './client';
 import './App.css';
 
 function App() {
@@ -13,7 +14,8 @@ function App() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  async function loadData() {
+  async function loadData()
+  {
     try {
       const [taskData, userData] = await Promise.all([
         getTasks(),
@@ -22,32 +24,45 @@ function App() {
 
       setTasks(taskData);
       setUsers(userData);
-    } catch (error) {
+    }
+    catch (error)
+    {
       console.error(error);
-    } finally {
+    }
+    finally
+    {
       setLoading(false);
     }
   }
 
-  useEffect(() => {
-    loadData();
-  }, []);
+  useEffect(() =>
+    {
+      loadData();
+    }, []);
 
-  async function handleAssign(taskId, userId) {
-    try {
+  async function handleAssign(taskId, userId)
+  {
+    try
+    {
       await assignTask(taskId, Number(userId));
       await loadData();
-    } catch (error) {
+    }
+    catch (error)
+    {
       console.error(error);
       alert('Could not assign task.');
     }
   }
 
-  async function handleUnassign(taskId) {
-    try {
+  async function handleUnassign(taskId)
+  {
+    try
+    {
       await unassignTask(taskId);
       await loadData();
-    } catch (error) {
+    }
+    catch (error)
+    {
       console.error(error);
       alert('Could not unassign task.');
     }
@@ -85,9 +100,7 @@ function App() {
 
                 <select
                   value={task.assigned_user_id || ''}
-                  onChange={(e) =>
-                    handleAssign(task.id, e.target.value)
-                  }
+                  onChange={(e) => handleAssign(task.id, e.target.value)}
                 >
                   <option value="" disabled>
                     Select a user
