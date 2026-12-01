@@ -8,7 +8,8 @@ import {
   deleteTask,
   assignTask,
   unassignTask
-} from './client';
+} 
+from './client';
 import './App.css';
 
 function App() {
@@ -27,7 +28,8 @@ function App() {
 
   const [formData, setFormData] = useState(emptyForm);
 
-  async function loadData() {
+  async function loadData()
+  {
     try {
       const [taskData, userData] = await Promise.all([
         getTasks(),
@@ -36,22 +38,31 @@ function App() {
 
       setTasks(taskData);
       setUsers(userData);
-    } catch (error) {
+    }
+    catch (error)
+    {
       console.error(error);
-    } finally {
+    }
+    finally
+    {
       setLoading(false);
     }
   }
 
-  useEffect(() => {
-    loadData();
-  }, []);
+  useEffect(() =>
+    {
+      loadData();
+    }, []);
 
-  async function handleAssign(taskId, userId) {
-    try {
+  async function handleAssign(taskId, userId)
+  {
+    try
+    {
       await assignTask(taskId, Number(userId));
       await loadData();
-    } catch (error) {
+    }
+    catch (error)
+    {
       console.error(error);
       alert('Could not assign task.');
     }
@@ -132,7 +143,9 @@ function App() {
     try {
       await unassignTask(taskId);
       await loadData();
-    } catch (error) {
+    }
+    catch (error)
+    {
       console.error(error);
       alert('Could not unassign task.');
     }
